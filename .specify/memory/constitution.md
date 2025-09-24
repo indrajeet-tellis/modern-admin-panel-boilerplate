@@ -1,50 +1,37 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Modern Salon SaaS Dashboard Theme System Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Token-Driven Design (NON-NEGOTIABLE)
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+All visual properties derive from centralized design tokens as the single source of truth; No hard-coded values in production code; Token changes cascade globally; Design tokens control colors, spacing, typography, shadows, and all visual aspects
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Global Consistency
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+One theme system across all salon SaaS interfaces; CSS Custom Properties for runtime theme switching; Component tokens mapped consistently; Cross-platform compatibility (web, mobile, desktop)
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. User Adaptability (NON-NEGOTIABLE)
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+Support light/dark modes with seamless switching; Multiple skins (default shadows, bordered variants); Layout options (vertical, collapsed, horizontal); Density controls (compact, wide, comfortable); Accessibility preferences (high contrast, reduced motion)
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Accessibility First
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+WCAG AA compliance mandatory (4.5:1 contrast minimum); Keyboard navigation with visible focus rings; ARIA support for all interactive elements; Color never sole indicator of state; Reduced motion support required
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Professional Warmth & Scalability
+
+Design voice: Professional yet approachable, minimal and warm; Emotional goal: Reduce stress for salon owners and staff; Scalable architecture: New themes added without breaking existing; Performance: Theme switching within 240ms, no layout shifts
+
+## Technical Architecture Requirements
+
+Design Token Structure: Foundation → Semantic → Component token hierarchy; CSS Custom Properties for runtime variables; Theme Provider for user preference persistence; LocalStorage for settings synchronization; Figma UI Kit with theme variants; React Component Library with Storybook documentation
+
+## Theme Configuration Standards
+
+Supported Options: Color Mode (light/dark), Skin (default/bordered), Layout (vertical/collapsed/horizontal), Density (compact/wide/comfortable); Additional Features: Focus mode, High contrast mode, Reduced motion; Settings UI: Theme panel with live preview, instant feedback, easy reset; User preferences must persist across sessions and sync across devices
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+Design System Team: Maintains token integrity, provides component specifications, conducts accessibility reviews; Development Teams: Implement per specifications, follow token-based practices, report inconsistencies; All theme changes require design system approval; Accessibility regressions are blockers; Component variants must support all theme configurations
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-09-24 | **Last Amended**: 2025-09-24

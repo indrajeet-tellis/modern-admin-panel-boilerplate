@@ -1,0 +1,385 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Dashboard API",
+    "version": "1.0.0",
+    "description": "Dashboard and analytics endpoints for salon admin panel"
+  },
+  "paths": {
+    "/api/dashboard/widgets": {
+      "get": {
+        "summary": "Get user dashboard widgets",
+        "tags": ["Dashboard"],
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Dashboard widgets retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/DashboardWidget" }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Create dashboard widget",
+        "tags": ["Dashboard"],
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/DashboardWidgetInput" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Widget created successfully",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/DashboardWidget" }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid widget configuration",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/widgets/{widgetId}": {
+      "put": {
+        "summary": "Update dashboard widget",
+        "tags": ["Dashboard"],
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "widgetId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/DashboardWidgetInput" }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Widget updated successfully",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/DashboardWidget" }
+              }
+            }
+          },
+          "404": {
+            "description": "Widget not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "summary": "Delete dashboard widget",
+        "tags": ["Dashboard"],
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "widgetId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Widget deleted successfully"
+          },
+          "404": {
+            "description": "Widget not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/analytics": {
+      "get": {
+        "summary": "Get dashboard analytics data",
+        "tags": ["Dashboard"],
+        "security": [{ "BearerAuth": [] }],
+        "parameters": [
+          {
+            "name": "period",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["today", "week", "month", "quarter", "year"]
+            },
+            "description": "Time period for analytics"
+          },
+          {
+            "name": "metrics",
+            "in": "query",
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": ["revenue", "appointments", "clients", "services"]
+              }
+            },
+            "description": "Specific metrics to retrieve"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Analytics data retrieved",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/AnalyticsData" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/dashboard/kpis": {
+      "get": {
+        "summary": "Get key performance indicators",
+        "tags": ["Dashboard"],
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "KPIs retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/KPI" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "DashboardWidget": {
+        "type": "object",
+        "properties": {
+          "widgetId": {
+            "type": "string",
+            "example": "revenue-chart"
+          },
+          "type": {
+            "type": "string",
+            "enum": ["chart", "metric", "table", "progress"],
+            "example": "chart"
+          },
+          "title": {
+            "type": "string",
+            "example": "Monthly Revenue"
+          },
+          "position": {
+            "type": "object",
+            "properties": {
+              "x": { "type": "number", "example": 0 },
+              "y": { "type": "number", "example": 0 },
+              "width": { "type": "number", "example": 4 },
+              "height": { "type": "number", "example": 3 }
+            }
+          },
+          "dataSource": {
+            "type": "string",
+            "example": "/api/analytics/revenue"
+          },
+          "configuration": {
+            "type": "object",
+            "additionalProperties": true,
+            "example": {
+              "chartType": "line",
+              "colors": ["#6C5CE7", "#FF7BAC"],
+              "showLegend": true
+            }
+          },
+          "permissions": {
+            "type": "array",
+            "items": { "type": "string" },
+            "example": ["dashboard.view", "analytics.revenue"]
+          },
+          "refreshInterval": {
+            "type": "number",
+            "example": 300
+          }
+        }
+      },
+      "DashboardWidgetInput": {
+        "type": "object",
+        "required": ["type", "title", "position", "dataSource"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["chart", "metric", "table", "progress"]
+          },
+          "title": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 50
+          },
+          "position": {
+            "type": "object",
+            "required": ["x", "y", "width", "height"],
+            "properties": {
+              "x": { "type": "number", "minimum": 0 },
+              "y": { "type": "number", "minimum": 0 },
+              "width": { "type": "number", "minimum": 1 },
+              "height": { "type": "number", "minimum": 1 }
+            }
+          },
+          "dataSource": {
+            "type": "string"
+          },
+          "configuration": {
+            "type": "object",
+            "additionalProperties": true
+          },
+          "refreshInterval": {
+            "type": "number",
+            "minimum": 30
+          }
+        }
+      },
+      "AnalyticsData": {
+        "type": "object",
+        "properties": {
+          "period": {
+            "type": "string",
+            "example": "month"
+          },
+          "metrics": {
+            "type": "object",
+            "properties": {
+              "revenue": {
+                "type": "object",
+                "properties": {
+                  "current": { "type": "number", "example": 15750.5 },
+                  "previous": { "type": "number", "example": 14200.25 },
+                  "change": { "type": "number", "example": 10.9 },
+                  "trend": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "date": { "type": "string", "format": "date" },
+                        "value": { "type": "number" }
+                      }
+                    }
+                  }
+                }
+              },
+              "appointments": {
+                "type": "object",
+                "properties": {
+                  "current": { "type": "number", "example": 245 },
+                  "previous": { "type": "number", "example": 220 },
+                  "change": { "type": "number", "example": 11.4 },
+                  "trend": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "date": { "type": "string", "format": "date" },
+                        "value": { "type": "number" }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "KPI": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "monthly-revenue"
+          },
+          "title": {
+            "type": "string",
+            "example": "Monthly Revenue"
+          },
+          "value": {
+            "type": "number",
+            "example": 15750.5
+          },
+          "unit": {
+            "type": "string",
+            "example": "$"
+          },
+          "change": {
+            "type": "number",
+            "example": 10.9
+          },
+          "trend": {
+            "type": "string",
+            "enum": ["up", "down", "stable"],
+            "example": "up"
+          },
+          "target": {
+            "type": "number",
+            "example": 18000
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Invalid widget configuration"
+          },
+          "code": {
+            "type": "string",
+            "example": "INVALID_WIDGET_CONFIG"
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}

@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Import Inter font from Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  /* Salon Theme System - Light Mode (Default) */
+  :root {
+    /* Salon Theme Colors - Light Mode */
+    --color-primary: #6c5ce7;
+    --color-accent: #ff7bac;
+    --color-bg: #ffffff;
+    --color-surface: #f7f8fa;
+    --color-text-primary: #121417;
+    --color-text-secondary: #545863;
+    --color-success: #22c55e;
+    --color-warning: #f59e0b;
+    --color-error: #ef4444;
+    --color-border: #e2e8f0;
+    
+    /* Shadcn/UI compatibility variables mapped to salon theme */
+    --background: 0 0% 100%;
+    --foreground: 215 20.2% 9.6%; /* --color-text-primary */
+    --card: 0 0% 97%; /* --color-surface */
+    --card-foreground: 215 20.2% 9.6%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 20.2% 9.6%;
+    --primary: 262 48% 63%; /* --color-primary */
+    --primary-foreground: 0 0% 98%;
+    --secondary: 215 27.9% 96.9%;
+    --secondary-foreground: 215 20.2% 9.6%;
+    --muted: 215 27.9% 96.9%;
+    --muted-foreground: 215 11.4% 33.7%; /* --color-text-secondary */
+    --accent: 215 27.9% 96.9%;
+    --accent-foreground: 215 20.2% 9.6%;
+    --destructive: 0 84.2% 60.2%; /* --color-error */
+    --destructive-foreground: 0 0% 98%;
+    --border: 215 16.3% 91.4%;
+    --input: 215 16.3% 91.4%;
+    --ring: 262 48% 63%;
+    
+    /* Salon Theme Spacing */
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-4: 16px;
+    --space-6: 24px;
+    --space-8: 32px;
+    --space-12: 48px;
+    
+    /* Salon Theme Typography */
+    --font-family-base: 'Inter', system-ui, sans-serif;
+    --fs-base: 14px;
+    --line-height-base: 1.4;
+    
+    /* Salon Theme Layout */
+    --sidebar-width: 280px;
+    --sidebar-collapsed-width: 64px;
+    --header-height: 64px;
+    --content-max-width: 1400px;
+    
+    /* Salon Theme Radius & Shadows */
+    --radius: 8px;
+    --radius-md: 8px;
+    --shadow-sm: 0 6px 18px rgba(13, 16, 23, 0.04);
+    
+    /* Chart colors for dashboard */
+    --chart-1: 262 48% 63%; /* primary */
+    --chart-2: 336 79% 68%; /* accent */
+    --chart-3: 142 76% 44%; /* success */
+    --chart-4: 43 96% 49%; /* warning */
+    --chart-5: 0 84% 60%; /* error */
+  }
+
+  /* Salon Theme System - Dark Mode */
+  .dark {
+    /* Salon Theme Colors - Dark Mode */
+    --color-bg: #0f172a;
+    --color-surface: #1e293b;
+    --color-text-primary: #f8fafc;
+    --color-text-secondary: #cbd5e1;
+    --color-border: #475569;
+    
+    /* Shadcn/UI compatibility variables for dark mode */
+    --background: 219 84% 4.9%; /* --color-bg */
+    --foreground: 210 40% 98%; /* --color-text-primary */
+    --card: 219 43% 17%; /* --color-surface */
+    --card-foreground: 210 40% 98%;
+    --popover: 219 43% 17%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 219 84% 4.9%;
+    --secondary: 215 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 215 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%; /* --color-text-secondary */
+    --accent: 215 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 215 32.6% 17.5%; /* --color-border */
+    --input: 215 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    
+    /* Chart colors for dark mode dashboard */
+    --chart-1: 262 48% 73%;
+    --chart-2: 336 79% 78%;
+    --chart-3: 142 76% 54%;
+    --chart-4: 43 96% 59%;
+    --chart-5: 0 84% 70%;
+  }
+
+  /* Skin variants */
+  [data-skin="bordered"] {
+    --card-border-width: 1px;
+    --card-border-color: hsl(var(--border));
+    --shadow-sm: none;
+  }
+  
+  /* Layout variants */
+  [data-layout="collapsed"] {
+    --sidebar-width: var(--sidebar-collapsed-width);
+  }
+  
+  /* Density variants */
+  [data-density="compact"] {
+    --content-padding: var(--space-4);
+    --card-padding: var(--space-4);
+    --table-row-height: 40px;
+  }
+  
+  [data-density="comfortable"] {
+    --content-padding: var(--space-8);
+    --card-padding: var(--space-8);
+    --table-row-height: 56px;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-background text-foreground font-[--font-family-base];
+    font-family: var(--font-family-base);
+    font-size: var(--fs-base);
+    line-height: var(--line-height-base);
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+  
+  /* Ensure all Shadcn components inherit salon theme automatically */
+  .bg-primary {
+    background-color: var(--color-primary) !important;
+  }
+  
+  .text-primary {
+    color: var(--color-text-primary) !important;
+  }
+  
+  .bg-surface {
+    background-color: var(--color-surface) !important;
+  }
+}

@@ -1,0 +1,330 @@
+{
+  "openapi": "3.0.0",
+  "info": {
+    "title": "Theme Configuration API",
+    "version": "1.0.0",
+    "description": "Theme management endpoints for admin panel"
+  },
+  "paths": {
+    "/api/theme/config": {
+      "get": {
+        "summary": "Get user theme configuration",
+        "tags": ["Theme"],
+        "security": [{ "BearerAuth": [] }],
+        "responses": {
+          "200": {
+            "description": "Theme configuration retrieved",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ThemeConfiguration" }
+              }
+            }
+          },
+          "404": {
+            "description": "Theme config not found",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      },
+      "put": {
+        "summary": "Update user theme configuration",
+        "tags": ["Theme"],
+        "security": [{ "BearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ThemeConfigurationInput"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Theme configuration updated",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/ThemeConfiguration" }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid theme configuration",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Error" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/theme/tokens": {
+      "get": {
+        "summary": "Get design tokens for current theme",
+        "tags": ["Theme"],
+        "parameters": [
+          {
+            "name": "mode",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["light", "dark"]
+            },
+            "description": "Color mode for tokens"
+          },
+          {
+            "name": "skin",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["default", "bordered"]
+            },
+            "description": "Skin variant for tokens"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Design tokens retrieved",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/DesignTokens" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/theme/presets": {
+      "get": {
+        "summary": "Get available theme presets",
+        "tags": ["Theme"],
+        "responses": {
+          "200": {
+            "description": "Theme presets retrieved",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": { "$ref": "#/components/schemas/ThemePreset" }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ThemeConfiguration": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string",
+            "format": "uuid",
+            "example": "123e4567-e89b-12d3-a456-426614174000"
+          },
+          "colorMode": {
+            "type": "string",
+            "enum": ["light", "dark", "system"],
+            "example": "light"
+          },
+          "skin": {
+            "type": "string",
+            "enum": ["default", "bordered"],
+            "example": "default"
+          },
+          "layout": {
+            "type": "string",
+            "enum": ["vertical", "collapsed", "horizontal"],
+            "example": "vertical"
+          },
+          "density": {
+            "type": "string",
+            "enum": ["compact", "wide", "comfortable"],
+            "example": "wide"
+          },
+          "focusMode": {
+            "type": "boolean",
+            "example": false
+          },
+          "highContrast": {
+            "type": "boolean",
+            "example": false
+          },
+          "reducedMotion": {
+            "type": "boolean",
+            "example": false
+          },
+          "sidebarCollapsed": {
+            "type": "boolean",
+            "example": false
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "date-time",
+            "example": "2025-09-24T10:00:00Z"
+          }
+        }
+      },
+      "ThemeConfigurationInput": {
+        "type": "object",
+        "properties": {
+          "colorMode": {
+            "type": "string",
+            "enum": ["light", "dark", "system"]
+          },
+          "skin": {
+            "type": "string",
+            "enum": ["default", "bordered"]
+          },
+          "layout": {
+            "type": "string",
+            "enum": ["vertical", "collapsed", "horizontal"]
+          },
+          "density": {
+            "type": "string",
+            "enum": ["compact", "wide", "comfortable"]
+          },
+          "focusMode": {
+            "type": "boolean"
+          },
+          "highContrast": {
+            "type": "boolean"
+          },
+          "reducedMotion": {
+            "type": "boolean"
+          },
+          "sidebarCollapsed": {
+            "type": "boolean"
+          }
+        }
+      },
+      "DesignTokens": {
+        "type": "object",
+        "properties": {
+          "colors": {
+            "type": "object",
+            "properties": {
+              "primary": { "type": "string", "example": "#6C5CE7" },
+              "accent": { "type": "string", "example": "#FF7BAC" },
+              "background": { "type": "string", "example": "#FFFFFF" },
+              "surface": { "type": "string", "example": "#F7F8FA" },
+              "text": {
+                "type": "object",
+                "properties": {
+                  "primary": { "type": "string", "example": "#121417" },
+                  "secondary": { "type": "string", "example": "#545863" }
+                }
+              },
+              "semantic": {
+                "type": "object",
+                "properties": {
+                  "success": { "type": "string", "example": "#22C55E" },
+                  "warning": { "type": "string", "example": "#F59E0B" },
+                  "error": { "type": "string", "example": "#EF4444" }
+                }
+              }
+            }
+          },
+          "spacing": {
+            "type": "object",
+            "additionalProperties": { "type": "string" },
+            "example": {
+              "1": "4px",
+              "2": "8px",
+              "4": "16px",
+              "6": "24px",
+              "8": "32px",
+              "12": "48px"
+            }
+          },
+          "typography": {
+            "type": "object",
+            "properties": {
+              "fontFamily": {
+                "type": "string",
+                "example": "'Inter', system-ui, sans-serif"
+              },
+              "fontSize": { "type": "string", "example": "14px" },
+              "lineHeight": { "type": "string", "example": "1.4" }
+            }
+          },
+          "shadows": {
+            "type": "object",
+            "properties": {
+              "sm": {
+                "type": "string",
+                "example": "0 6px 18px rgba(13,16,23,0.04)"
+              }
+            }
+          },
+          "layout": {
+            "type": "object",
+            "properties": {
+              "sidebarWidth": { "type": "string", "example": "280px" },
+              "sidebarCollapsedWidth": { "type": "string", "example": "64px" },
+              "headerHeight": { "type": "string", "example": "64px" },
+              "contentMaxWidth": { "type": "string", "example": "1400px" }
+            }
+          }
+        }
+      },
+      "ThemePreset": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "example": "compact-dark"
+          },
+          "name": {
+            "type": "string",
+            "example": "Compact Dark"
+          },
+          "description": {
+            "type": "string",
+            "example": "Dark theme with compact spacing for data-heavy workflows"
+          },
+          "configuration": {
+            "$ref": "#/components/schemas/ThemeConfigurationInput"
+          },
+          "preview": {
+            "type": "string",
+            "format": "url",
+            "example": "https://example.com/preview.jpg"
+          }
+        }
+      },
+      "Error": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "example": "Invalid theme configuration"
+          },
+          "code": {
+            "type": "string",
+            "example": "INVALID_THEME_CONFIG"
+          },
+          "details": {
+            "type": "object",
+            "additionalProperties": true
+          }
+        }
+      }
+    },
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  }
+}
